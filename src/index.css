@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+
+
+
+
+
+
+:root {
+  --primary: #0397BE;
+  --secondary: #6DFA18;
+  --tertiary: #0B4F7B;
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-tertiary: var(--tertiary);
+  --font-nunito: "Nunito", sans-serif;
+  --font-inter: "Inter", monospace;
+
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-tertiary: var(--color-tertiary);
+}
+@theme {
+  --font-nunito: "Nunito", sans-serif;
+  --font-inter: "Inter", monospace;
+}
+
+.button{
+  @apply py-3 px-4 bg-[#D9FAEB] inline-block rounded-full border border-green-500
+}
