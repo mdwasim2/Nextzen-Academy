@@ -1,33 +1,45 @@
 @import "tailwindcss";
 
-
-
-
-
-
-
-:root {
-  --primary: #0397BE;
-  --secondary: #6DFA18;
-  --tertiary: #0B4F7B;
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
-  --color-tertiary: var(--tertiary);
-  --font-nunito: "Nunito", sans-serif;
-  --font-inter: "Inter", monospace;
-
-}
-
-@theme inline {
-  --color-primary: var(--color-primary);
-  --color-secondary: var(--color-secondary);
-  --color-tertiary: var(--color-tertiary);
-}
+/* Cyan and lime come from the logo. Lime is only for dark surfaces, deep cyan is the text-safe shade. */
 @theme {
-  --font-nunito: "Nunito", sans-serif;
-  --font-inter: "Inter", monospace;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --color-ink: #10232d;
+  --color-body: #45565f;
+  --color-muted: #62727b;
+  --color-page: #f5f8f8;
+  --color-line: #dde5e7;
+  --color-cyan: #00cdf2;
+  --color-deep: #006f88;
+  --color-lime: #4dff1f;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.button{
-  @apply py-3 px-4 bg-[#D9FAEB] inline-block rounded-full border border-green-500
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-page text-body font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-deep);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-cyan);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
