@@ -18,7 +18,7 @@ const fields = [
 const details = [
   { icon: Phone, label: "Call us", value: contact.phone, href: contact.phoneHref },
   { icon: MessageCircle, label: "WhatsApp", value: contact.phone, href: contact.whatsappHref },
-  ...contact.addresses.map((address) => ({ icon: MapPin, label: "Location", value: address })),
+  { icon: MapPin, label: "Location", value: contact.address },
 ];
 
 const inputClass =
@@ -65,7 +65,7 @@ const ContactForm = ({ as = "h2" }) => {
           </p>
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {details.map(({ icon: Icon, label, value, href }) => (
-              <li key={`${label}-${value}`} className="flex items-center gap-4 py-5">
+              <li key={label} className="flex items-center gap-4 py-5">
                 <Icon size={20} strokeWidth={1.5} className="shrink-0 text-deep" aria-hidden="true" />
                 <div>
                   <p className="text-sm text-muted">{label}</p>

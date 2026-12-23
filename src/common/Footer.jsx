@@ -65,9 +65,7 @@ const Footer = () => (
                 {contact.email}
               </a>
             </li>
-            {contact.addresses.map((address) => (
-              <li key={address}>{address}</li>
-            ))}
+            <li>{contact.address}</li>
           </ul>
         </div>
       </div>
