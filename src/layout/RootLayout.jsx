@@ -1,29 +1,27 @@
-import React from 'react'
-import { Outlet, useLocation } from 'react-router'
-import Footer from '../common/Footer'
-import Navber from '../common/Navber'
+import { useEffect } from "react";
+import { Outlet, useLocation } from "react-router";
+import Footer from "../common/Footer";
+import Navber from "../common/Navber";
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation()
+  const { pathname } = useLocation();
 
-  React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
-  }, [pathname])
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
 
-  return null
-}
+  return null;
+};
 
-const RootLayout = () => {
-  return (
-    <>
-   <div className=" overflow-hidden">
-     <ScrollToTop />
-     <Navber/>
-    <Outlet/>
-    <Footer/>
-   </div>
-    </>
-  )
-}
+const RootLayout = () => (
+  <>
+    <ScrollToTop />
+    <Navber />
+    <main>
+      <Outlet />
+    </main>
+    <Footer />
+  </>
+);
 
-export default RootLayout
+export default RootLayout;

@@ -1,130 +1,76 @@
-import React, { useEffect, useRef, useState } from 'react';
-import Contaoner from '../container/Container';
-import logo from '../assets/images/logo.png';
-import Navberdata from '../data/navdata';
-import { FiMessageCircle } from "react-icons/fi";
-import { GiTireIronCross } from 'react-icons/gi';
-import { FaBarsStaggered } from 'react-icons/fa6';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Link, NavLink } from "react-router";
+import Container from "../container/Container";
+import Navberdata from "../data/navdata";
+import Logo from "./Logo";
+
+const linkClass = ({ isActive }) =>
+  `border-b-2 py-1 text-[15px] font-medium transition-colors duration-150 ${
+    isActive ? "border-cyan text-ink" : "border-transparent text-body hover:text-ink"
+  }`;
 
 const Navber = () => {
-    const [showMenu, setShowMenu] = useState(false);
-    const menuRef = useRef(null);
+  const [open, setOpen] = useState(false);
+  const navRef = useRef(null);
 
-    // click outside করলে menu বন্ধ হবে
-    useEffect(() => {
-        const handleClickOutside = (event) => {
-            if (
-                menuRef.current &&
-                !menuRef.current.contains(event.target)
-            ) {
-                setShowMenu(false);
-            }
-        };
+  // Close the mobile menu on an outside click or Escape
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => !navRef.current?.contains(e.target) && setOpen(false);
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-        document.addEventListener('mousedown', handleClickOutside);
+  return (
+    <header ref={navRef} className="sticky top-0 z-40 border-b border-line bg-white">
+      <Container className="flex h-18 items-center justify-between">
+        <Link to="/" className="text-ink" onClick={() => setOpen(false)}>
+          <Logo />
+        </Link>
 
-        return () => {
-            document.removeEventListener(
-                'mousedown',
-                handleClickOutside
-            );
-        };
-    }, []);
-
-    return (
-        <nav className='py-4 bg-[#F7FBFF] fixed top-0 left-0 w-full z-50 shadow-md'>
-            <Contaoner>
-                <div className="flex items-center justify-between">
-
-                    {/* Logo */}
-                    <Link to="/">
-                        <div className="flex items-center gap-2">
-                            <img
-                                src={logo}
-                                alt="Logo"
-                                width={50}
-                                height={50}
-                            />
-                            <h2 className='text-lg md:text-xl font-bold font-nunito bg-linear-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent drop-shadow-lg'>
-                                NextGen Academy
-                            </h2>
-                        </div>
-                    </Link>
-
-                    {/* Desktop Menu */}
-                    <div className="hidden lg:flex items-center gap-10">
-                        <ul className='flex gap-10'>
-                            {Navberdata?.navlist?.map((item) => (
-                                <li
-                                    key={item.id}
-                                    className='text-[16px] text-tertiary font-inter font-medium duration-300 hover:text-primary'
-                                >
-                                    <Link to={item.url}>
-                                        {item.title}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-
-                        {/* <button className="bg-primary text-white font-inter font-medium px-4 py-2 rounded-md hover:bg-tertiary transition-colors flex items-center gap-2 cursor-pointer">
-                            <FiMessageCircle size={20} />
-                            Enroll Now
-                        </button> */}
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <div
-                        className="lg:hidden text-2xl cursor-pointer z-50"
-                        onClick={() =>
-                            setShowMenu(!showMenu)
-                        }
-                    >
-                        {showMenu ? (
-                            <GiTireIronCross />
-                        ) : (
-                            <FaBarsStaggered />
-                        )}
-                    </div>
-                </div>
-
-                {/* Mobile Menu */}
-                <div
-                    ref={menuRef}
-                    className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-md transition-all duration-300 overflow-hidden ${
-                        showMenu
-                            ? 'max-h-125 opacity-100'
-                            : 'max-h-0 opacity-0'
-                    }`}
-                >
-                    <ul className='flex flex-col p-5 gap-5'>
-                        {Navberdata?.navlist?.map((item) => (
-                            <li
-                                key={item.id}
-                                className='text-[16px] text-tertiary font-inter font-medium hover:text-primary'
-                            >
-                                <Link
-                                    to={item.url}
-                                    onClick={() =>
-                                        setShowMenu(false)
-                                    }
-                                >
-                                    {item.title}
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-
-                    {/* <div className="px-5 pb-5">
-                        <button className="w-full bg-primary text-white font-inter font-medium px-4 py-3 rounded-md hover:bg-tertiary transition-colors flex items-center justify-center gap-2">
-                            <FiMessageCircle size={20} />
-                            Enroll Now
-                        </button>
-                    </div> */}
-                </div>
-            </Contaoner>
+        <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+          {Navberdata.navlist.map((item) => (
+            <NavLink key={item.id} to={item.url} className={linkClass}>
+              {item.title}
+            </NavLink>
+          ))}
         </nav>
-    );
+
+        <button
+          type="button"
+          className="-mr-2 grid size-11 place-items-center rounded-lg text-ink lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
+        </button>
+      </Container>
+
+      {open && (
+        <nav aria-label="Mobile" className="absolute inset-x-0 top-full border-b border-line bg-white lg:hidden">
+          <Container className="flex flex-col py-3">
+            {Navberdata.navlist.map((item) => (
+              <NavLink
+                key={item.id}
+                to={item.url}
+                onClick={() => setOpen(false)}
+                className={({ isActive }) => `py-3 text-lg font-medium ${isActive ? "text-deep" : "text-ink"}`}
+              >
+                {item.title}
+              </NavLink>
+            ))}
+          </Container>
+        </nav>
+      )}
+    </header>
+  );
 };
 
 export default Navber;

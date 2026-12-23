@@ -1,229 +1,42 @@
-import React from 'react'
-import Container from '../../container/Container'
-import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
+import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
+import { Section, SectionHead } from "../../common/ui";
 
-const Connected_to_Us = () => {
-    return (
-        <>
-            <section className='lg:py-20 py-10 bg-linear-to-br from-teal-50 via-white to-blue-50  overflow-hidden'>
-                <Container>
-                    <div className="">
-                        <h3 className='lg:text-[72px] text-[40px] font-nunito font-bold transition-colors  bg-linear-to-r from-primary to-tertiary bg-clip-text text-transparent drop-shadow-lg w-[70%] mx-auto text-center leading-[120%]'>3000+ Companies Are Connected to Us</h3>
-                    </div>
-                    <div className="mt-15">
-                        <Tabs>
-                            {/* Tabs Header */}
-                            <TabList className="flex flex-wrap justify-around gap-4 mb-10 border-b border-tertiary pb-5">
+const LOGO_BASE = "https://www.creativeitinstitute.com/images/cit_partner/";
 
-                                <Tab
-                                    className="px-20 py-4 rounded-full border border-tertiary font-medium text-tertiary text-[24px] font-inter cursor-pointer transition-all duration-300 hover:bg-green-600 hover:text-white outline-none"
-                                    selectedClassName="bg-linear-to-r from-blue-600 to-teal-600 text-white border-tertiary shadow-lg"
-                                >
-                                    Working With
-                                </Tab>
+const groups = [
+  { title: "Working with", logos: ["1_partner_logo_1663044423", "3_partner_logo_1663044423", "6_partner_logo_1663044474", "4_partner_logo_1663044423", "5_partner_logo_1663044423", "6_partner_logo_1663044423", "7_partner_logo_1663044423", "8_partner_logo_1663044423"] },
+  { title: "Members of", logos: ["1_partner_logo_1663044599", "2_partner_logo_1663044599", "3_partner_logo_1663044599", "4_partner_logo_1663044599", "5_partner_logo_1663044599", "6_partner_logo_1663044599"] },
+  { title: "Our concerns", logos: ["1_partner_logo_1663044599", "2_partner_logo_1663044837", "4_partner_logo_1663044837", "5_partner_logo_1663044837", "7_partner_logo_1663044837", "8_partner_logo_1663044837", "5_partner_logo_1663044599", "6_partner_logo_1663044599"] },
+];
 
-                                <Tab
-                                    className="px-20 py-4 rounded-full border border-tertiary font-medium text-tertiary text-[24px] font-inter cursor-pointer transition-all duration-300 hover:bg-green-600 hover:text-white outline-none"
-                                    selectedClassName="bg-linear-to-r from-blue-600 to-teal-600 text-white border-tertiary shadow-lg"
-                                >
-                                    Members Of
-                                </Tab>
+const Connected_to_Us = () => (
+  <Section className="bg-white">
+    <SectionHead title="3000+ companies are connected to us" />
+    <Tabs className="mt-10">
+      <TabList className="flex gap-6 overflow-x-auto border-b border-line sm:gap-8">
+        {groups.map((group) => (
+          <Tab
+            key={group.title}
+            className="-mb-px shrink-0 cursor-pointer border-b-2 border-transparent py-3 font-medium transition-colors duration-150 hover:text-ink"
+            selectedClassName="border-cyan! text-ink"
+          >
+            {group.title}
+          </Tab>
+        ))}
+      </TabList>
+      {groups.map((group) => (
+        <TabPanel key={group.title}>
+          <div className="grid grid-cols-2 gap-x-8 gap-y-6 pt-10 md:grid-cols-4">
+            {group.logos.map((logo) => (
+              <div key={logo} className="flex h-24 items-center justify-center">
+                <img src={`${LOGO_BASE}${logo}.png`} alt="Partner logo" loading="lazy" className="max-h-full max-w-full object-contain" />
+              </div>
+            ))}
+          </div>
+        </TabPanel>
+      ))}
+    </Tabs>
+  </Section>
+);
 
-                                <Tab
-                                    className="px-20 py-4 rounded-full border border-tertiary font-medium text-tertiary text-[24px] font-inter cursor-pointer transition-all duration-300 hover:bg-green-600 hover:text-white outline-none"
-                                    selectedClassName="bg-linear-to-r from-blue-600 to-teal-600 text-white border-tertiary shadow-lg"
-                                >
-                                    Our Concerns
-                                </Tab>
-                            </TabList>
-
-                            {/* Tab Content */}
-                           
-                            <TabPanel>
-                                <div className="grid grid-cols-4 gap-8 items-center">
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/1_partner_logo_1663044423.png"
-                                            alt="1"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="	https://www.creativeitinstitute.com/images/cit_partner/3_partner_logo_1663044423.png"
-                                            alt="2"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/6_partner_logo_1663044474.png"
-                                            alt="3"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/4_partner_logo_1663044423.png"
-                                            alt="4"
-                                        />
-                                    </div>
-
-                                   
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/5_partner_logo_1663044423.png"
-                                            alt="5"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/6_partner_logo_1663044423.png"
-                                            alt="6"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/7_partner_logo_1663044423.png"
-                                            alt="7"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/8_partner_logo_1663044423.png"
-                                            alt="8"
-                                        />
-                                    </div>
-                                </div>
-                            </TabPanel>
-
-                             <TabPanel>
-                                <div className="grid grid-cols-4 gap-8 items-center">
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/1_partner_logo_1663044599.png"
-                                            alt="1"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/2_partner_logo_1663044599.png"
-                                            alt="2"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/3_partner_logo_1663044599.png"
-                                            alt="3"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/4_partner_logo_1663044599.png"
-                                            alt="4"
-                                        />
-                                    </div>
-
-                                   <div className="flex justify-center">
-                                      
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/5_partner_logo_1663044599.png"
-                                            alt="5"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/6_partner_logo_1663044599.png"
-                                            alt="6"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                      
-                                    </div>
-                                    
-                                </div>
-                            </TabPanel>
-
-                             <TabPanel>
-                                <div className="grid grid-cols-4 gap-8 items-center">
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/1_partner_logo_1663044599.png"
-                                            alt="1"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/2_partner_logo_1663044837.png"
-                                            alt="1"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/4_partner_logo_1663044837.png"
-                                            alt="2"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/5_partner_logo_1663044837.png"
-                                            alt="3"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/7_partner_logo_1663044837.png"
-                                            alt="4"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/8_partner_logo_1663044837.png"
-                                            alt="4"
-                                        />
-                                    </div>
-
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/5_partner_logo_1663044599.png"
-                                            alt="5"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                        <img
-                                            src="https://www.creativeitinstitute.com/images/cit_partner/6_partner_logo_1663044599.png"
-                                            alt="6"
-                                        />
-                                    </div>
-                                    <div className="flex justify-center">
-                                      
-                                    </div>
-                                </div>
-                            </TabPanel>
-
-                            
-
-                           
-                        </Tabs>
-                    </div>
-                </Container>
-            </section>
-        </>
-    )
-}
-
-export default Connected_to_Us
+export default Connected_to_Us;
